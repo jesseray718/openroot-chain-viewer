@@ -100,3 +100,39 @@ describe("OpenRoot QR references", () => {
     expect(chainMatchesReference(broken, reference)).toBe(false);
   });
 });
+
+describe("Live OpenRoot sessions.jsonl boundary vectors", () => {
+  it("matches the first (GENESIS) row digest and head", () => {
+    const firstRow = {
+      ts: "2026-12-10T06:32:10Z",
+      window: "perplexity-20261210T031725Z",
+      payload_ref: "/home/jesse/openroot-vault/inbox/perplexity-20261210T031725Z/",
+      payload_sha: "13f0199ce121989fee33f5dcf8503d416b96ad47048cbdd981344492e17ca9c3",
+      prev_head: "GENESIS",
+      note: "retroactive intake seal",
+      record_digest: "02ebad2511b9fd823211eab48f1b7d38f479151a173bdfa440d217edac652ac5",
+      head: "e4afe3c14a8cfec158c435837a458012a8b8519ed4c8b7833f354e8fef11c6da",
+    };
+
+    const digest = computeRecordDigest(firstRow);
+    expect(digest).toBe(firstRow.record_digest);
+    expect(computeHead(firstRow.prev_head, digest)).toBe(firstRow.head);
+  });
+
+  it("matches the latest (row 11) row digest and head", () => {
+    const lastRow = {
+      ts: "2026-12-10T12:12:19Z",
+      window: "obsidian-map",
+      payload_ref: "/home/jesse/openroot-vault/inbox/obsidian-map-20261210T121027Z",
+      payload_sha: "8ef17fb7b63a43721d30bb085a740949b639cbf6f613dfb52f0711f7a6ea86b2",
+      prev_head: "6051c3d963dbca93b56b552843281f778ed1e680a2b3b2d641ff35e5f66f3119",
+      note: "Obsidian vault map consolidation",
+      record_digest: "c4d6826da27003546ec68f28c5f42effb20b136823cab78df6c49e7a90fab10a",
+      head: "bdc34af55764b13463980a476d644bd9aa13e4201c1bd5ad5e1a100670231f16",
+    };
+
+    const digest = computeRecordDigest(lastRow);
+    expect(digest).toBe(lastRow.record_digest);
+    expect(computeHead(lastRow.prev_head, digest)).toBe(lastRow.head);
+  });
+});
