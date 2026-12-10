@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- OpenRoot's record parsing, hashing, QR processing, and imported-file state live in browser-only modules under `src/lib` and `src/components/openroot`; do not add server functions because verification must remain local-only.
