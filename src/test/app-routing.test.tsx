@@ -1,6 +1,9 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// Route matching never mounts the injector or loads its browser-only WASM engine.
+vi.mock("@/lib/pod-engine", () => ({ loadPodEngine: vi.fn() }));
 
 import { routeTree } from "@/routeTree.gen";
 

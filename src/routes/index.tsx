@@ -16,6 +16,7 @@ import { ClaimsView } from "@/components/openroot/claims-view";
 import { QrScannerDialog } from "@/components/openroot/qr-scanner-dialog";
 import { QrShareDialog } from "@/components/openroot/qr-share-dialog";
 import { TasksView } from "@/components/openroot/tasks-view";
+import { PodInjector } from "@/components/openroot/pod-injector";
 import { Button } from "@/components/ui/button";
 import {
   createDemoChainText,
@@ -229,6 +230,7 @@ function Index() {
           {activeView === "tasks" ? (
             <TasksView tasks={tasks} fileName={tasksFileName} onFile={(file) => void loadTasksFile(file)} />
           ) : null}
+          <PodInjector />
         </main>
       </div>
 
