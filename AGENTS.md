@@ -30,4 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - OpenRoot's record parsing, hashing, QR processing, and imported-file state live in browser-only modules under `src/lib` and `src/components/openroot`; do not add server functions because verification must remain local-only.
-- The pod injector is an additive section of the existing page; preload bundled sql.js-fts5 WASM on hydration and keep prepared files, exported bytes, manifest hashes, and verification in browser memory so processing needs no network or persistence.
+- The pod injector is an additive section of the existing page; serve sql.js-fts5 WASM from public/wasm and fetch it only after browser hydration, never import binaries from source, to keep them out of the server bundle. Keep prepared files, exported bytes, manifest hashes, and verification in browser memory so processing needs no network or persistence.

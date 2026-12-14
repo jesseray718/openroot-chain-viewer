@@ -10,7 +10,7 @@ import { buildPod, inspectPod, verifyPod } from "./pod-database";
 let SQL: SqlJsStatic;
 beforeAll(async () => {
   Object.defineProperty(globalThis, "crypto", { value: webcrypto, configurable: true });
-  SQL = await init({ wasmBinary: new Uint8Array(readFileSync("node_modules/sql.js-fts5/dist/sql-wasm.wasm")) });
+  SQL = await init({ wasmBinary: new Uint8Array(readFileSync("public/wasm/sql-wasm.wasm")) });
 });
 
 async function fixture(name = "a.txt", text = "orchard ".repeat(375)): Promise<PodFile> {
